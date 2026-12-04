@@ -28,22 +28,20 @@ function PlantPage() {
       .catch((error) => console.error("Error adding plant:", error));
   }
 
-  function markSoldOut(id) {
-    fetch(`${API}/${id}`, {
-      method: "PATCH",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ isSoldOut: true }),
-    })
-      .then((res) => res.json())
-      .then((updatedPlant) => {
-        setPlants((currentPlants) =>
-          currentPlants.map((plant) =>
-            plant.id === updatedPlant.id ? updatedPlant : plant
-          )
-        );
-      })
-      .catch((error) => console.error("Error updating plant:", error));
-  }
+function markSoldOut(id) {
+  setPlants((currentPlants) =>
+    currentPlants.map((plant) =>
+      plant.id === id ? { ...plant, isSoldOut: true } : plant
+    )
+  );
+
+  fetch(`${API}/${id}`, {
+    method: "PATCH",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ isSoldOut: true }),
+  }).catch((error) => console.error("Error updating plant:", error));
+}
+
 
   const filteredPlants = plants.filter((plant) =>
     plant.name.toLowerCase().includes(searchTerm.toLowerCase())

@@ -1,4 +1,3 @@
-
 import React, { useState } from "react";
 
 function NewPlantForm({ onAddPlant }) {
@@ -14,7 +13,7 @@ function NewPlantForm({ onAddPlant }) {
     onAddPlant({
       name,
       image,
-      price: Number(price),
+      price: price,
     });
 
     setName("");
